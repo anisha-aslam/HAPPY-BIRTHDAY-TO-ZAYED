@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Zayed 💙</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to right, #dbeafe, #e0f2fe);
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Floating */
+.floating {
+    position: absolute;
+    bottom: -50px;
+    animation: floatUp linear infinite;
+    opacity: 0.85;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(-110vh) translateX(40px); opacity: 0; }
+}
+
+/* Center */
+.container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Envelope (default = laptop) */
+.envelope {
+    width: 90%;
+    max-width: 500px;
+    height: 75vh;
+    background: #93c5fd;
+    border-radius: 14px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Letter */
+.letter {
+    position: absolute;
+    width: 94%;
+    height: 94%;
+    background: white;
+    top: 3%;
+    left: 3%;
+    border-radius: 12px;
+    padding: 25px;
+    box-sizing: border-box;
+    transform: translateY(100%);
+    transition: 0.8s;
+    overflow-y: auto;
+}
+
+.envelope.open .letter {
+    transform: translateY(0);
+}
+
+/* Button */
+.open-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 14px 28px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+/* Text */
+.text {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #1e3a8a;
+    white-space: pre-line;
+}
+
+/* 📱 MOBILE FIX */
+@media (max-width: 600px) {
+    .envelope {
+        width: 92%;
+        height: 65vh; /* reduced height */
+    }
+
+    .letter {
+        padding: 18px;
+    }
+
+    .text {
+        font-size: 15px; /* slightly smaller */
+        line-height: 1.6;
+    }
+
+    .open-btn {
+        font-size: 14px;
+        padding: 12px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+const symbols = ["💙","🎈","💙","🎈"];
+for (let i = 0; i < 30; i++) {
+    let el = document.createElement("div");
+    el.className = "floating";
+    el.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (5 + Math.random() * 6) + "s";
+    el.style.fontSize = (18 + Math.random() * 15) + "px";
+    document.body.appendChild(el);
+}
+</script>
+
+<div class="container">
+    <div class="envelope" id="envelope">
+        <button class="open-btn" id="openBtn">
+            A little message for my Zayed 💙
+        </button>
+
+        <div class="letter">
+            <div class="text">
+Wishing you a many many Happy Birthday Jaan 🎂,
+
+Watching you grow from 16 to 25 has been such a blessing. You have all my love, today and always. May Allah grant you everything you deserve and bless me with the ability to always keep you happy and satisfied. 
+
+I want to spend every single birthday with you until my last breath.  
+
+Happy 25th Birthday, my love. 💙
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const btn = document.getElementById("openBtn");
+const envelope = document.getElementById("envelope");
+
+btn.addEventListener("click", () => {
+    envelope.classList.add("open");
+    btn.style.display = "none";
+});
+</script>
+
+</body>
+</html>
